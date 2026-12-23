@@ -1,12 +1,12 @@
 # DataKit FigureFit
 
-[Try FigureFit in your browser](https://leonardo-leo-li.github.io/datakit-figurefit/) · [Download the free offline version](https://github.com/Leonardo-leo-li/datakit-figurefit/archive/refs/heads/main.zip)
+[Try FigureFit in your browser](https://leonardo-leo-li.github.io/datakit-figurefit/) · [Free offline ZIP](https://github.com/Leonardo-leo-li/datakit-figurefit/releases/download/v1.0.0/FigureFit-Offline-v1.0.0.zip) · [Release notes and checksum](https://github.com/Leonardo-leo-li/datakit-figurefit/releases/tag/v1.0.0)
 
 Check whether a single raster figure has enough pixels for its intended print width before submitting a manuscript. FigureFit runs offline in your browser and keeps images on your device.
 
 ## Quick start
 
-1. [Download ZIP](https://github.com/Leonardo-leo-li/datakit-figurefit/archive/refs/heads/main.zip) and extract it. Keep `index.html`, `app.js` and `figurefit.js` together.
+1. [Download the v1.0.0 ZIP](https://github.com/Leonardo-leo-li/datakit-figurefit/releases/download/v1.0.0/FigureFit-Offline-v1.0.0.zip) and extract it. Keep `index.html`, `app.js` and `figurefit.js` together.
 2. Double-click `index.html` to open it in a modern browser such as Chrome or Edge. No installation is needed.
 3. Choose a PNG, JPEG or WebP file, or enter its final pixel width and height after cropping.
 4. Set the print width in millimetres and the target pixels per inch (PPI) from your journal’s instructions.
