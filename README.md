@@ -1,5 +1,7 @@
 # DataKit FigureFit
 
+[Try FigureFit in your browser](https://leonardo-leo-li.github.io/datakit-figurefit/) · [Download the free offline version](https://github.com/Leonardo-leo-li/datakit-figurefit/archive/refs/heads/main.zip)
+
 Check whether a single raster figure has enough pixels for its intended print width before submitting a manuscript. FigureFit runs offline in your browser and keeps images on your device.
 
 ## Quick start
@@ -24,9 +26,15 @@ FigureFit checks dimensions only. It cannot assess visual quality or guarantee a
 
 ## 中文使用说明
 
-下载并解压 ZIP，将 `index.html`、`app.js` 和 `figurefit.js` 保留在同一目录。双击 `index.html` 即可离线使用。选择一张 PNG、JPEG 或 WebP 图片，也可手动填写裁切后的像素宽高。图片只在本机读取。
+[直接在线试用](https://leonardo-leo-li.github.io/datakit-figurefit/)，无需注册。也可下载并解压 ZIP，将 `index.html`、`app.js` 和 `figurefit.js` 保留在同一目录。双击 `index.html` 即可离线使用。选择一张 PNG、JPEG 或 WebP 图片，也可手动填写裁切后的像素宽高。图片只在本机读取。
 
 按期刊要求填写排版宽度（毫米）和目标 PPI。若像素不足，可缩小排版宽度，或从原始文件重新导出更高分辨率的图片。仅修改 DPI 标签不会增加画面细节。
+
+## Checking more than one figure?
+
+The web and offline single-image tools are free. For a whole manuscript, the separate [FigureFit Excel workbook](https://lifescience-datakit.pocketsflow.com/6b2b618d068c83702cab1a8f?utm_source=github&utm_medium=referral&utm_campaign=figurefit_readme) (US$6 once) has 50 rows per calculator for batch checks, square panel layouts and scaled label and line sizes.
+
+单图检查器可免费使用。需要核对整篇论文时，可另选 Excel 工作簿（一次付费 6 美元），批量检查最多 50 张图，并规划组图、估算缩放后的字号和线宽。
 
 ## JavaScript API
 

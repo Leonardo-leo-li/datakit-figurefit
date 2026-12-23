@@ -4,8 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'unsafe-inline'; img-src blob:; base-uri 'none'; form-action 'none'">
-  <title>FigureFit · DataKit</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'unsafe-inline'; img-src 'self' file: blob:; base-uri 'none'; form-action 'none'">
+  <title>FigureFit – Free figure resolution and print size checker | DataKit</title>
+  <meta name="description" content="Check a scientific figure's effective PPI at print size. Find the minimum pixel width, missing pixels and maximum print width. Free, no signup, no image upload.">
+  <link rel="canonical" href="https://leonardo-leo-li.github.io/datakit-figurefit/">
+  <link rel="icon" href="figurefit.svg" type="image/svg+xml">
+  <meta property="og:title" content="Will your figure meet the journal’s PPI requirement?">
+  <meta property="og:description" content="Try 85 mm and 180 mm on the same chart. See how many pixels you need, then check your own figure locally.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://leonardo-leo-li.github.io/datakit-figurefit/">
   <style>
     *{box-sizing:border-box}
     :root{--ink:#102c30;--muted:#526967;--paper:#f4f6f2;--edge:#d4deda;--green:#006c59}
@@ -66,7 +73,13 @@
     dt{color:#c1d8d6}
     dd{font-weight:600;text-align:right;overflow-wrap:anywhere}
     footer{font-size:14px;padding:0 0 28px;line-height:1.7}
-    details{border-bottom:1px solid var(--edge);padding:2px 0 15px;margin-bottom:13px}
+    a{color:var(--green);text-underline-offset:3px;font-weight:600}
+    a:hover{text-decoration-thickness:2px}
+    .extra{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;margin:20px 0 24px;padding:15px 0;border-block:1px solid var(--edge)}
+    .extra strong{font-size:16px;color:var(--ink);font-weight:630}
+    .extra a{font-size:15px}
+    footer nav{display:flex;flex-wrap:wrap;gap:7px 20px;margin-top:10px}
+    details{padding:2px 0 6px}
     summary{cursor:pointer;color:var(--ink);font-weight:600}
     details p{max-width:80ch;margin-top:9px}
     [hidden]{display:none!important}
@@ -137,7 +150,19 @@
       <p data-zh="有效 PPI = 裁切后图片宽度（像素）× 25.4 ÷ 排版宽度（毫米）。工具按原始精度判断，最少像素向上取整，最大宽度向下保留三位小数。白色刻线代表目标值，色条最多显示到目标的 1.5 倍。">Effective PPI = cropped width in pixels × 25.4 ÷ print width in millimetres. The check uses unrounded values. Required pixels round up and the maximum width rounds down to 0.001 mm. The white tick marks the target. The bar stops at 1.5 times that target.</p>
       <p data-zh="修改 DPI 标签不会增加细节。若图片过小，请从原始图表按更高分辨率重新导出。PDF 或 SVG 里的位图请单独检查。">Editing a DPI tag adds no detail. If the image falls short, export again from your original artwork at higher resolution. Check embedded raster images in PDFs or SVGs individually.</p>
     </details>
+    <aside class="extra">
+      <div>
+        <strong data-zh="要核对整篇论文的配图？">Checking a whole manuscript?</strong>
+        <p data-zh="可选 Excel 工作簿支持一次核对 50 张图，还能规划组图、估算缩放后的字号和线宽。">The optional Excel workbook checks up to 50 figures and estimates panel sizes, type and line widths.</p>
+      </div>
+      <a data-zh="查看 Excel 版 · 一次付费 6 美元 ↗" href="https://lifescience-datakit.pocketsflow.com/6b2b618d068c83702cab1a8f?utm_source=figurefit&amp;utm_medium=referral&amp;utm_campaign=web_checker" target="_blank" rel="noopener noreferrer">View workbook · US$6 once ↗</a>
+    </aside>
     <p data-zh="仅检查像素密度。示例宽度和目标值可改，请以期刊指南为准。图片只在本机读取，不会上传。">Pixel density only. Replace the example settings with your journal’s requirements. Images are read locally and never uploaded.</p>
+    <nav>
+      <a href="https://github.com/Leonardo-leo-li/datakit-figurefit" data-zh="查看开源代码" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+      <a href="https://github.com/Leonardo-leo-li/datakit-figurefit/archive/refs/heads/main.zip" data-zh="下载免费离线版" rel="noopener noreferrer">Free offline ZIP</a>
+      <a href="https://github.com/Leonardo-leo-li/datakit-figurefit/issues/new?title=FigureFit%20feedback&amp;body=What%20I%20tried%3A%20%0AWhat%20worked%20or%20could%20improve%3A%20%0A%0AThis%20issue%20is%20public.%20Use%20example%20values%20only.%20Please%20omit%20images%20and%20personal%20data." data-zh="在 GitHub 反馈（公开，请勿附原图）" target="_blank" rel="noopener noreferrer">Give feedback on GitHub (public, no images)</a>
+    </nav>
   </footer>
   <script src="figurefit.js"></script>
   <script src="app.js"></script>

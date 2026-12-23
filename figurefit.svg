@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 40 40">
+  <title>DataKit FigureFit</title>
+  <rect width="40" height="40" rx="8" fill="#10383b"/>
+  <g transform="translate(5 5)" fill="none" stroke="#b0f3cc" stroke-width="2.4">
+    <path d="M2 11V2h9m8 0h9v9m0 8v9h-9m-8 0H2v-9"/>
+    <path d="M8 19v-5m6 5V8m6 11v-8" stroke-width="3"/>
+  </g>
+</svg>
