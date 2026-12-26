@@ -85,6 +85,18 @@
     [hidden]{display:none!important}
     @media(max-width:790px){.layout{grid-template-columns:1fr}header,main,footer{max-width:580px}h1{margin-top:24px}section{padding:23px}}
     @media(max-width:440px){header,main,footer{width:calc(100% - 26px)}header{padding:15px 0}.brand{font-size:17px;gap:8px}.brand span{padding-left:8px}section{padding:17px}.grid{gap:14px 10px}input{font-size:16px;padding-left:8px;padding-right:35px}.unit{font-size:12px;right:8px}.row{font-size:14px}}
+    .shop-links{display:flex;gap:16px;align-items:center;font-size:14px}
+    .shop-links a{text-decoration:none}
+    .shop-links a:hover{text-decoration:underline}
+    .kits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+    .kit{padding:18px 19px;background:#fff;border:1px solid var(--edge);border-radius:13px}
+    .kit strong{display:block;color:var(--ink);font-size:17px;line-height:1.3}
+    .kit p{margin:5px 0 11px}
+    .kit div{display:flex;gap:9px 17px;flex-wrap:wrap}
+    .kit.catalog a{color:#3f507c}
+    .kit a:hover{color:var(--ink)}
+    @media(max-width:690px){.kits{grid-template-columns:1fr}.brand span{display:none}.shop-links{gap:9px}}
+    @media(max-width:380px){.brand svg{display:none}.shop-links{font-size:13px}.shop-links button{padding:5px 8px}}
   </style>
 </head>
 <body>
@@ -95,7 +107,10 @@
       </svg>
       FigureFit <span>DataKit</span>
     </div>
-    <button id="lang" type="button">中文</button>
+    <div class="shop-links">
+      <a href="kits.html" data-zh="试用两款套装 →">Try both kits →</a>
+      <button id="lang" type="button">中文</button>
+    </div>
   </header>
   <main>
     <h1 data-zh="图片放进论文，分辨率够吗？">Will your figure print at the required resolution?</h1>
@@ -157,6 +172,20 @@
       </div>
       <a data-zh="查看 Excel 版 · 一次付费 6 美元 ↗" href="https://lifescience-datakit.pocketsflow.com/6b2b618d068c83702cab1a8f?utm_source=figurefit&amp;utm_medium=referral&amp;utm_campaign=web_checker" target="_blank" rel="noopener noreferrer">View workbook · US$6 once ↗</a>
     </aside>
+    <div class="kits">
+      <div class="kit">
+        <strong data-zh="科研制图套装">Figure Kit</strong>
+        <p data-zh="用 DotPlot 绘制分组点图，再用 FigureFit Excel 工作簿检查排版尺寸。">Plot spreadsheet columns with DotPlot, then check print sizes in the FigureFit workbook.</p>
+        <div><a href="kits.html#figures" data-zh="试用制图样例">Try a sample</a>
+        <a href="https://lifescience-datakit.pocketsflow.com/figure-kit?utm_source=datakit_demo&amp;utm_medium=referral&amp;utm_campaign=figurefit_checker" rel="noopener noreferrer" target="_blank" data-zh="查看套装 · 12 美元 ↗">View kit · US$12 ↗</a></div>
+      </div>
+      <div class="kit catalog">
+        <strong data-zh="电商工具套装">Catalog Kit</strong>
+        <p data-zh="用 SKU Studio 整理商品图，再用 SKU Compare 核对调价和缺货。">Prepare product photos with SKU Studio and check prices and stock with SKU Compare.</p>
+        <div><a href="kits.html#catalog" data-zh="试用电商样例">Try a sample</a>
+        <a href="https://lifescience-datakit.pocketsflow.com/catalog-kit?utm_source=datakit_demo&amp;utm_medium=referral&amp;utm_campaign=figurefit_checker" rel="noopener noreferrer" target="_blank" data-zh="查看套装 · 15 美元 ↗">View kit · US$15 ↗</a></div>
+      </div>
+    </div>
     <p data-zh="仅检查像素密度。示例宽度和目标值可改，请以期刊指南为准。图片只在本机读取，不会上传。">Pixel density only. Replace the example settings with your journal’s requirements. Images are read locally and never uploaded.</p>
     <nav>
       <a href="https://github.com/Leonardo-leo-li/datakit-figurefit" data-zh="查看开源代码" target="_blank" rel="noopener noreferrer">Source on GitHub</a>

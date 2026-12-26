@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Try DataKit | Figure Kit and Catalog Kit</title>
+  <meta name="description" content="Explore group dot plots, figure resolution, product photo cropping and SKU stock changes with sample data. Try DataKit without signing in.">
+  <link rel="canonical" href="https://leonardo-leo-li.github.io/datakit-figurefit/kits.html">
+  <link rel="icon" href="figurefit.svg" type="image/svg+xml">
+  <meta property="og:title" content="Explore the DataKit offline tools">
+  <meta property="og:description" content="Try a dot plot and a print size check, or reframe a product photo and spot a stockout.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://leonardo-leo-li.github.io/datakit-figurefit/kits.html">
+  <style>
+    :root{color-scheme:light;--ink:#113438;--muted:#51676a;--base:#f5f6f0;--line:#d6dfd9;--accent:#096755;--tint:#e3f4e9;--deep:#0a393a;--light:#b9f0d0;--fine:#ecf0eb;--red:#a73e24}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--base);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+    body.catalog{--ink:#202c49;--muted:#596780;--base:#f6f5f1;--line:#dbdfe8;--accent:#384d88;--tint:#e6eaf6;--deep:#26355d;--light:#ffcf9e;--fine:#eff0f5}
+    [hidden]{display:none!important}
+    header,main,footer{width:min(1136px,100% - 64px);margin:auto}
+    a{color:var(--accent);text-underline-offset:3px}
+    a:hover{text-decoration-thickness:2px}
+    button,input{font:inherit;color:inherit}
+    button{border:0;background:none;cursor:pointer}
+    button,a,input{touch-action:manipulation}
+    button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2070d6;outline-offset:4px}
+    header,footer,.row,.brand,.actions,.switch,.seg,.deal,.buy,.miniHead,.result,.brand-mark,.picrow,.tagline{display:flex;align-items:center}
+    header,footer,.row,.buy,.miniHead,.result,.picrow{justify-content:space-between}
+    header{min-height:77px;border-bottom:1px solid var(--line);gap:14px}
+    .brand{text-decoration:none;font-weight:760;letter-spacing:-.055em;font-size:24px;color:var(--ink);gap:10px}
+    .brand-mark{height:34px;width:34px;justify-content:center;border-radius:10px;background:var(--deep);color:var(--light)}
+    .actions{gap:24px;font-size:14px;font-weight:600}
+    .actions a{color:var(--ink);text-decoration:none}
+    .actions a:hover{text-decoration:underline}
+    #lang{border:1px solid #b9c7c5;padding:5px 12px;border-radius:8px;min-width:64px}
+    .actions button:hover,.switch a:hover,.seg button:hover{background:var(--tint)}
+    .row{gap:16px;margin:25px 0}
+    .tagline{gap:10px;color:var(--muted);font-size:14px}
+    .tagline::before{content:"";width:8px;height:8px;background:var(--accent);border-radius:50%}
+    .switch,.seg{padding:4px;border:1px solid var(--line);border-radius:13px;background:#fff;gap:4px}
+    .switch a{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--ink);font-size:15px;font-weight:650;text-decoration:none;padding:10px 19px;border-radius:10px}
+    .switch a[aria-current]{color:white;background:var(--deep)}
+    .switch a[aria-current] svg{color:var(--light)}
+    h1,h2,p,figure,dl,dd{margin:0}
+    .layout{display:grid;grid-template-columns:minmax(300px,.84fr) minmax(496px,1.34fr);gap:0 clamp(34px,5vw,78px);grid-template-rows:auto 1fr;grid-template-areas:"intro example" "offer example";align-items:start}
+    .intro{grid-area:intro;padding-top:12px}
+    .eyebrow,.code{font:700 12px/1.45 "Cascadia Mono",Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+    h1{font-size:clamp(47px,5.5vw,74px);line-height:1.08;letter-spacing:-.06em;margin:10px 0 15px;font-weight:730}
+    :lang(zh) h1{font-size:clamp(36px,4.5vw,58px);letter-spacing:-.045em;line-height:1.2}
+    .lead{color:var(--muted);font-size:19px;line-height:1.48;max-width:39ch}
+    .offer{grid-area:offer;min-width:0}
+    dl{margin:24px 0 22px;border-top:1px solid var(--line)}
+    dl div{padding:14px 0 16px;border-bottom:1px solid var(--line)}
+    dt{font-weight:700;font-size:16px}
+    dd{color:var(--muted);font-size:14.5px;margin:4px 0 0;line-height:1.5}
+    .deal{gap:11px;flex-wrap:wrap;margin-bottom:10px;color:var(--muted);font-size:14px}
+    .save{background:var(--tint);color:var(--accent);padding:3px 10px;border-radius:6px;font-weight:650;font-size:13px}
+    .buy{background:var(--deep);color:white;padding:15px 21px;border-radius:13px;text-decoration:none;font-size:17px;font-weight:650;gap:12px}
+    .buy:hover{background:var(--accent)}
+    .buy span:last-child{color:var(--light);white-space:nowrap}
+    .req{font-size:13px;line-height:1.55;color:var(--muted);margin:13px 0 0}
+    .example{grid-area:example;border:1px solid var(--line);border-radius:24px;background:white;padding:24px 28px;box-shadow:0 12px 34px #15342c09;min-width:0;width:100%}
+    .miniHead{gap:12px;flex-wrap:wrap}
+    .miniHead h2{font-size:18px;letter-spacing:-.025em;line-height:1.24}
+    .code{font-size:11px;margin-bottom:4px}
+    .seg{background:var(--fine);padding:3px;gap:1px;border:0;border-radius:9px}
+    .seg button{font-size:13px;padding:6px 11px;color:var(--muted);border-radius:7px;font-weight:600}
+    .seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 5px #12273718}
+    .plot{width:100%;height:auto;display:block;max-height:230px;margin:7px 0 0}
+    .legend{display:flex;justify-content:space-between;gap:5px 15px;align-items:center;flex-wrap:wrap;margin:7px 0 0}
+    .hint,.legend,.tiny{font-size:13px;color:var(--muted);line-height:1.45}
+    .hint{margin-top:10px}
+    .legend span{display:flex;gap:6px;align-items:center}
+    .legend i{width:9px;height:9px;border-radius:50%;background:#078475;display:inline-block}
+    .divider{height:1px;background:var(--line);margin:19px 0 18px}
+    .result{padding:14px 17px;border-radius:13px;background:var(--tint);gap:12px;margin-top:15px}
+    .result strong{display:block;font-size:21px;line-height:1.23;letter-spacing:-.025em}
+    .result .reading{font-size:26px}
+    .result .decision{text-align:right}
+    .result .decision strong{font-size:17px;color:var(--accent)}
+    .result.fail{background:#fff0e6}
+    .result.fail .decision strong{color:var(--red)}
+    .slider{display:flex;align-items:center;gap:14px;margin-top:14px}
+    input[type=range]{accent-color:var(--accent);margin:0;width:100%;min-width:40px;cursor:pointer}
+    output{font-weight:700;min-width:75px;text-align:right}
+    .slider label{white-space:nowrap;font-size:14px}
+    .below{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:13px}
+    .below a,.below button{font-size:13px;font-weight:650;color:var(--accent);padding:0;text-underline-offset:3px;text-decoration:underline}
+    .picrow{margin-top:15px;gap:17px}
+    .picrow figure{display:flex;align-items:center;justify-content:center;flex:1;height:168px;border-radius:12px;background:#f2f3f6;background-image:radial-gradient(#d8dce4 1px,transparent 1px);background-size:11px 11px;position:relative}
+    .picrow svg{height:144px;width:auto;max-width:100%;display:block;border-radius:3px;box-shadow:0 3px 8px #30375b12}
+    .picrow svg.out{outline:1px dashed #526da5;outline-offset:4px}
+    .arrow{font-size:20px;color:var(--muted)}
+    figcaption{font-size:12.5px;font-weight:600;text-align:center}
+    .piclabels{display:grid;grid-template-columns:1fr 1fr;gap:50px;padding-top:7px}
+    .piclabels span{text-align:center;font-size:12px;color:var(--muted)}
+    table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 5px;line-height:1.28;text-align:left}
+    th,td{white-space:nowrap;padding:8px 5px;border-bottom:1px solid var(--fine);font-weight:500}
+    thead th{font-size:12px;font-weight:600;color:var(--muted)}
+    tbody th{font-family:Consolas,"Cascadia Mono",monospace;font-size:14px;font-weight:600}
+    th:last-child,td:last-child{text-align:right}
+    td small{border-radius:6px;padding:3px 8px;background:#e4f3ee;color:#035d49;font-weight:600;font-size:12px;display:inline-block}
+    td .low{color:var(--red);background:#ffece2}
+    td .still{color:var(--muted);background:#f1f2f7}
+    td .up{color:#384b99;background:#e7ebff}
+    .notice{display:flex;gap:10px 24px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;padding:22px 0 20px;margin-top:25px;border-top:1px solid var(--line);font-size:14px}
+    .notice p{color:var(--muted)}
+    .notice a,footer a{font-weight:600}
+    footer{padding:0 0 24px;color:var(--muted);font-size:13px;gap:15px;flex-wrap:wrap}
+    .noscript{margin:20px 0;padding:15px;background:#ffeddb}
+    @media(max-width:995px){header,main,footer{width:calc(100% - 42px)}.layout{grid-template-columns:minmax(265px,.8fr) minmax(430px,1.2fr);column-gap:23px}.example{padding:20px}.miniHead h2{font-size:16px}.lead{font-size:17px}.seg button{padding:6px 9px}.buy{font-size:16px;padding:14px}.picrow figure{height:151px}.picrow svg{height:126px}}
+    @media(max-width:800px){header,main,footer{max-width:628px;width:calc(100% - 32px)}header{min-height:66px}.row{margin:18px 0 22px;display:block}.switch{display:flex;width:100%}.switch a{flex:1;padding:9px 5px}.tagline{font-size:13px;justify-content:center;margin-top:12px}.layout{display:flex;flex-direction:column;gap:20px}.offer,.intro{width:100%;padding:0}.example{order:1}.offer{order:2}.eyebrow{display:none}h1,:lang(zh) h1{font-size:39px;margin:0 0 8px}.lead{max-width:none}.offer dl{margin:0 0 18px}.req{font-size:14px}.actions{gap:16px}.actions .ffcheck{display:none}.example{border-radius:18px}.notice{margin-top:19px}}
+    @media(max-width:530px){.miniHead{gap:9px}.miniHead h2{font-size:15.5px}.seg button{padding:6px 8px;font-size:12px}.example{padding:17px}.plot{margin-top:12px}.result{padding:12px}.result .reading{font-size:21px}.result .decision strong{font-size:15px}.tiny,.hint,.legend{font-size:12px}.result .tiny{font-size:11.8px}.slider{gap:9px}.slider label{font-size:13px}.slider output{font-size:15px;min-width:62px}.picrow{gap:9px}.piclabels{gap:36px}.picrow svg{height:auto;max-height:110px;max-width:90%}.picrow figure{height:130px}td,th{padding:8px 2px;font-size:12px}td small{font-size:11px;padding:3px 5px}tbody th{font-size:12px}.actions{gap:12px}.brand{font-size:20px;gap:8px}.brand-mark{width:30px;height:30px}.notice,footer{font-size:13px}.tagline{font-size:12.5px}}
+    @media(max-width:370px){header,main,footer{width:calc(100% - 22px)}.example{padding:14px}.switch a{font-size:14px;gap:5px}.actions{gap:9px;font-size:13px}#lang{min-width:52px;padding:5px 7px}.seg button{padding:5px 6px}.tagline{font-size:12px}.picrow svg{max-height:88px}.picrow figure{height:108px}.result .reading{font-size:19px}.result .decision strong{font-size:14px}.result{gap:6px}.result .tiny{font-size:11px}td,th,tbody th{font-size:11px}td small{font-size:10px;padding:3px}.slider{gap:6px}.lead{font-size:16px}}
+    .quick{display:none}
+    @media(min-width:801px){
+      .offer{display:flex;flex-direction:column}
+      .deal{order:-2;margin-top:20px}
+      .buy{order:-1}
+      .offer dl{margin:20px 0 0}
+    }
+    @media(max-width:800px){
+      .quick{display:inline-flex;align-items:center;margin-top:9px;color:var(--accent);font-size:15px;line-height:1.65;font-weight:650}
+    }
+    @media(max-width:530px){.plot text{font-size:20px}}
+    @media(max-width:380px){.plot text{font-size:22px}}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="https://lifescience-datakit.pocketsflow.com/" rel="noreferrer">
+      <span class="brand-mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 18v-7m8 7V4m8 14V8"/></svg></span>DataKit
+    </a>
+    <div class="actions">
+      <a class="ffcheck" href="./" data-zh="单图检查">Single image check</a>
+      <a href="https://lifescience-datakit.pocketsflow.com/" target="_blank" rel="noopener noreferrer" data-zh="店铺 ↗">Store ↗</a>
+      <button type="button" id="lang" lang="zh-CN">中文</button>
+    </div>
+  </header>
+  <main>
+    <noscript><div class="noscript">Please enable JavaScript for the sample controls. 请启用 JavaScript 使用互动样例。 <a href="https://lifescience-datakit.pocketsflow.com/figure-kit">Figure Kit</a> · <a href="https://lifescience-datakit.pocketsflow.com/catalog-kit">Catalog Kit</a></div></noscript>
+    <div class="row">
+      <nav class="switch" aria-label="Kits / 选择套装">
+        <a id="pick-figures" href="#figures" aria-current="page">
+          <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 2v16h16"/><g fill="currentColor" stroke="none"><circle cx="6" cy="12" r="1.65"/><circle cx="9" cy="8" r="1.65"/><circle cx="12" cy="11" r="1.65"/><circle cx="14" cy="4" r="1.65"/><circle cx="17" cy="7" r="1.65"/></g></svg>
+          <span data-zh="科研制图">Figure Kit</span>
+        </a>
+        <a id="pick-catalog" href="#catalog">
+          <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" aria-hidden="true"><path d="M2 6 10 2 18 6 18 14 10 18 2 14ZM2 6l8 4 8-4M10 10v8M6 4l8 4v3"/></svg>
+          <span data-zh="电商工具">Catalog Kit</span>
+        </a>
+      </nav>
+      <p class="tagline" data-zh="使用虚构样例试用，无需登录或上传文件">Sample data only · No sign-in or uploads</p>
+    </div>
+    <article id="kit-figures" class="layout" aria-labelledby="figure-name">
+      <div class="intro">
+        <div class="eyebrow" data-zh="DotPlot 和 FigureFit">DotPlot + FigureFit</div>
+        <h1 id="figure-name" data-zh="科研制图套装">Figure Kit</h1>
+        <p class="lead" data-zh="把表格里的数值画成点图，再看图片排进论文后是否清晰。">Plot spreadsheet columns and check how much detail your figure will keep in print.</p>
+        <a class="quick" href="https://lifescience-datakit.pocketsflow.com/figure-kit?utm_source=datakit_demo&amp;utm_medium=referral&amp;utm_campaign=kit_compact" target="_blank" rel="noopener noreferrer" data-zh="12 美元 · 查看购买详情 ↗">US$12 · View kit details ↗</a>
+      </div>
+      <div class="example">
+        <div class="miniHead">
+          <div><div class="code">01 / DotPlot</div><h2 data-zh="比较四组观测值">Compare four groups</h2></div>
+          <div class="seg" role="group" aria-label="Overlay / 统计标记">
+            <button type="button" id="points" aria-pressed="false" data-zh="仅散点">Points</button>
+            <button type="button" id="bars" aria-pressed="true" data-zh="均值 ± SD">Mean ± SD</button>
+          </div>
+        </div>
+        <figure>
+          <svg class="plot" viewBox="0 0 536 217" role="img" aria-labelledby="plot-desc"><title id="plot-desc">Dot plot example</title><g id="plot-data"></g></svg>
+          <div class="legend">
+            <span><i aria-hidden="true"></i><span data-zh="每个点代表一次观测">One dot per observation</span></span>
+            <span id="chart-explainer"></span>
+          </div>
+        </figure>
+        <div class="divider"></div>
+        <div class="miniHead">
+          <div><div class="code">02 / FigureFit</div><h2 data-zh="改变排版宽度">Change the print width</h2></div>
+          <div class="seg" role="group" aria-label="Width presets / 预设宽度">
+            <button type="button" id="narrow" aria-pressed="true">85 mm</button>
+            <button type="button" id="wide" aria-pressed="false">180 mm</button>
+          </div>
+        </div>
+        <p class="hint" data-zh="另取一张宽 1,200 像素的示例图片，检查能否达到 300 PPI。">For this check, use a separate 1,200 px image and a target of 300 PPI.</p>
+        <div class="slider">
+          <label for="width" data-zh="排版宽度">Width</label>
+          <input type="range" min="60" max="210" step="1" value="85" id="width">
+          <output for="width" id="read-width">85 mm</output>
+        </div>
+        <div class="result" id="ppibox" aria-live="polite">
+          <div><div class="tiny" data-zh="有效分辨率">Effective resolution</div><strong class="reading" id="ppi">358.6 PPI</strong></div>
+          <div class="decision"><strong id="verdict"></strong><div class="tiny" id="pixels"></div></div>
+        </div>
+      </div>
+      <div class="offer">
+        <dl>
+          <div><dt>DotPlot</dt><dd data-zh="粘贴表格或导入 CSV、TSV。每组最多 200 个数，最多 12 组。导出 SVG、PNG 或统计摘要 CSV。">Paste cells or open CSV or TSV. Plot up to 12 groups of 200 values each. Export SVG, PNG or a CSV summary.</dd></div>
+          <div><dt data-zh="FigureFit 工作簿">FigureFit workbook</dt><dd data-zh="填入像素和排版宽度，每批检查 50 张图。还可规划方形组图、估算缩放后的字号和线宽。">Check up to 50 figures per batch. Plan square panels and estimate type size and line weight after scaling.</dd></div>
+        </dl>
+        <div class="deal"><span class="save" data-zh="省 3 美元">Save US$3</span><span data-zh="单买共 15 美元 · 一次付费">US$15 separately · One payment</span></div>
+        <a class="buy" href="https://lifescience-datakit.pocketsflow.com/figure-kit?utm_source=datakit_demo&amp;utm_medium=referral&amp;utm_campaign=kit_samples" target="_blank" rel="noopener noreferrer"><span data-zh="查看并购买制图套装">View Figure Kit</span><span>US$12 ↗</span></a>
+        <p class="req" data-zh="付款后自助下载。DotPlot 需电脑端 Chrome 或 Edge，不能直接打开 XLSX。FigureFit 需 Excel。两款工具均含中英文说明。">Download after checkout. Use desktop Chrome or Edge for DotPlot and Excel for FigureFit. DotPlot cannot open XLSX directly. Guides in English and Chinese.</p>
+      </div>
+    </article>
+    <article id="kit-catalog" class="layout" aria-labelledby="catalog-name" hidden>
+      <div class="intro">
+        <div class="eyebrow">SKU Studio + SKU Compare</div>
+        <h1 id="catalog-name" data-zh="电商工具套装">Catalog Kit</h1>
+        <p class="lead" data-zh="按货号整理商品图，上架前找出调价和新增缺货。">Prepare photos by SKU, then spot price changes and new stockouts before updating your shop.</p>
+        <a class="quick" href="https://lifescience-datakit.pocketsflow.com/catalog-kit?utm_source=datakit_demo&amp;utm_medium=referral&amp;utm_campaign=kit_compact" target="_blank" rel="noopener noreferrer" data-zh="15 美元 · 查看购买详情 ↗">US$15 · View kit details ↗</a>
+      </div>
+      <div class="example">
+        <div class="miniHead">
+          <div><div class="code">01 / SKU Studio</div><h2 data-zh="整理方形商品图">Frame a square photo</h2></div>
+          <div class="seg" role="group" aria-label="Sizing / 图片尺寸">
+            <button id="fit" type="button" aria-pressed="true" data-zh="留白">Fit</button>
+            <button id="crop" type="button" aria-pressed="false" data-zh="居中裁切">Center crop</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 240 172" aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+        <linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffebcc"/><stop offset=".8" stop-color="#f7c998"/></linearGradient>
+        <linearGradient id="ceramic"><stop stop-color="#b24534"/><stop offset=".22" stop-color="#ed8052"/><stop offset=".46" stop-color="#f48252"/><stop offset="1" stop-color="#ca4f39"/></linearGradient>
+        <symbol id="mug" viewBox="0 0 240 172">
+          <path fill="url(#back)" d="M0 0H240V172H0Z"/><path fill="#f4bb86" d="M0 129 240 98V172H0Z"/>
+          <ellipse cx="129" cy="142" rx="82" ry="10" fill="#a8532c" opacity=".22"/>
+          <path d="M170 60c67-20 73 59-3 53" stroke="#a73c2f" stroke-width="18" fill="none"/>
+          <path d="M170 59c67-20 73 59-3 53" stroke="#df6744" stroke-width="12" fill="none"/>
+          <path fill="url(#ceramic)" d="M36 41q1 98 30 100q39 8 79 0q29-2 31-100Z"/>
+          <ellipse cx="106" cy="41" rx="70" ry="15" fill="#fff0d6"/>
+          <ellipse cx="106" cy="41" rx="64" ry="11" fill="#873d2e"/>
+          <ellipse cx="106" cy="44" rx="59" ry="8" fill="#5b312c"/>
+          <path d="M65 65q1 45 12 58" stroke="#ffa279" stroke-width="4" opacity=".6" fill="none" stroke-linecap="round"/>
+          <path d="M95 99c10-9 20-27 33-25c8 19-6 30-33 25Zm0 1c-13-14-5-27-2-29q14 6 2 29Z" fill="#ffebc8"/>
+          <path d="M95 99q-2 11-8 15" stroke="#ffebc8" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </symbol>
+      </defs></svg>
+        <div class="picrow">
+          <figure><svg viewBox="0 0 240 172" role="img" aria-label="Sample mug / 杯子原图"><use href="#mug" width="240" height="172"/></svg></figure>
+          <span class="arrow" aria-hidden="true">→</span>
+          <figure><svg viewBox="0 0 172 172" class="out" role="img" aria-label="Square preview / 方形预览"><rect width="172" height="172" fill="white"/><use id="sample-img" href="#mug" width="172" height="123.267" x="0" y="24.367"/></svg></figure>
+        </div>
+        <div class="piclabels"><span data-zh="原图">Original</span><span>MUG-07-01.jpg</span></div>
+        <p class="hint" id="frame-status" aria-live="polite"></p>
+        <div class="divider"></div>
+        <div class="miniHead">
+          <div><div class="code">02 / SKU Compare</div><h2 data-zh="筛选清单变化">Compare two lists</h2></div>
+          <div class="seg" role="group" aria-label="Filter / 筛选">
+            <button id="all" type="button" aria-pressed="true" data-zh="全部">All</button>
+            <button id="price" type="button" aria-pressed="false" data-zh="调价">Price</button>
+            <button id="stockout" type="button" aria-pressed="false" data-zh="缺货">Stockout</button>
+          </div>
+        </div>
+        <table aria-label="Catalog sample / 清单样例">
+          <thead><tr><th scope="col" data-zh="货号">SKU</th><th scope="col" data-zh="价格 ($)">Price ($)</th><th scope="col" data-zh="库存">Stock</th><th scope="col" data-zh="状态">Status</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="below"><span class="tiny" aria-live="polite" id="count"></span><button type="button" id="restock" aria-pressed="false"></button></div>
+      </div>
+      <div class="offer">
+        <dl>
+          <div><dt>SKU Studio</dt><dd data-zh="按货号批量调整尺寸、命名，导出图片 ZIP 和两份 CSV 清单。支持 JPEG、PNG、WebP，单批最多 60 张，受文件大小和内存限制。">Resize and rename up to 60 JPEG, PNG or WebP photos per batch, subject to file size and memory. Export a ZIP with images and two CSV lists.</dd></div>
+          <div><dt>SKU Compare</dt><dd data-zh="粘贴单元格或读取 CSV、TSV，每张表最多 2 万行、5 MiB。查调价、缺货和重复货号，导出 Excel 报告。">Paste cells or open CSV or TSV, up to 20,000 rows and 5 MiB per list. Find price changes, stockouts and duplicates. Export an Excel report.</dd></div>
+        </dl>
+        <div class="deal"><span class="save" data-zh="省 3 美元">Save US$3</span><span data-zh="单买共 18 美元 · 一次付费">US$18 separately · One payment</span></div>
+        <a class="buy" href="https://lifescience-datakit.pocketsflow.com/catalog-kit?utm_source=datakit_demo&amp;utm_medium=referral&amp;utm_campaign=kit_samples" target="_blank" rel="noopener noreferrer"><span data-zh="查看并购买电商套装">View Catalog Kit</span><span>US$15 ↗</span></a>
+        <p class="req" data-zh="付款后自助下载，解压后用电脑端 Chrome 或 Edge 打开。含中英文说明。不支持直接导入 XLSX、自动抠图或自动上架。">Download, unzip and open in desktop Chrome or Edge. English and Chinese guides. No direct XLSX import, background removal or marketplace uploads.</p>
+      </div>
+    </article>
+    <aside class="notice">
+      <p data-zh="想检查自己的图片？用免费的 FigureFit，图片只在本机读取。">Checking your own image? Free FigureFit reads it on your device.</p>
+      <a href="./" data-zh="打开免费单图检查器 →">Open the free image checker →</a>
+    </aside>
+  </main>
+  <footer>
+    <span data-zh="示例演示部分功能。完整工具下载后可离线使用。">These examples show selected features. The downloads work offline.</span>
+    <a href="https://lifescience-datakit.pocketsflow.com/" rel="noopener noreferrer" target="_blank" data-zh="分开购买单品 ↗">Shop individual tools ↗</a>
+  </footer>
+  <script src="figurefit.js"></script>
+  <script src="kits.js"></script>
+</body>
+</html>
