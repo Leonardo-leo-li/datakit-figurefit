@@ -104,6 +104,17 @@
     td .low{color:var(--red);background:#ffece2}
     td .still{color:var(--muted);background:#f1f2f7}
     td .up{color:#384b99;background:#e7ebff}
+    .sample-files{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
+    .sample-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+    .sample-links b{color:var(--ink);margin-right:auto;padding-right:4px;font-size:14px}
+    .sample-links a{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 11px;min-height:40px;font-weight:650;background:var(--tint);border-radius:9px;text-decoration:none}
+    .sample-links a:hover{text-decoration:underline}
+    .sample-links svg{flex:none}
+    .sample-files details{margin-top:8px}
+    .sample-files summary{width:fit-content;cursor:pointer;font-weight:600;color:var(--accent);padding:4px 0;min-height:30px}
+    .sample-files summary:focus-visible{outline:3px solid #2070d6;outline-offset:3px}
+    .sample-files p{margin:7px 0 0;color:var(--muted)}
+    @media(max-width:480px){.sample-links b{width:100%;padding-right:0}.sample-links a{min-height:44px}}
     .notice{display:flex;gap:10px 24px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;padding:22px 0 20px;margin-top:25px;border-top:1px solid var(--line);font-size:14px}
     .notice p{color:var(--muted)}
     .notice a,footer a{font-weight:600}
@@ -193,6 +204,17 @@
           <div><div class="tiny" data-zh="有效分辨率">Effective resolution</div><strong class="reading" id="ppi">358.6 PPI</strong></div>
           <div class="decision"><strong id="verdict"></strong><div class="tiny" id="pixels"></div></div>
         </div>
+        <div class="sample-files">
+          <div class="sample-links">
+            <b data-zh="绘图样表 · 33 个观测值">Plot data · 33 observations</b>
+            <a href="./datakit-plot.csv" download="datakit-plot.csv"><svg width="15" height="15" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v9m-4-4 4 4 4-4M2 12v3h14v-3"/></svg><span data-zh="下载样表 CSV">Sample CSV</span></a>
+          </div>
+          <details>
+            <summary data-zh="怎样重现点图、设置最大宽度？">How to recreate the plot and set print width</summary>
+            <p data-zh="用 DotPlot 打开样表，首行作为组名。四组分别有 9、6、10、8 个值。空白单元格留空，不填零。">Open the CSV in DotPlot with the first row as group names. The four groups contain 9, 6, 10 and 8 values. Leave blank cells empty.</p>
+            <p data-zh="把最大宽度填回排版软件时，请按软件允许的小数位数向下取整。以 1,000 像素、300 PPI 为例，保留两位时应填 84.66 mm。填 84.67 mm 就需要 1,001 像素。">Round the maximum print width down to the precision your layout editor accepts. For 1,000 pixels at 300 PPI, use 84.66 mm at two decimal places. A width of 84.67 mm requires 1,001 pixels.</p>
+          </details>
+        </div>
       </div>
       <div class="offer">
         <dl>
@@ -257,6 +279,18 @@
           <tbody id="rows"></tbody>
         </table>
         <div class="below"><span class="tiny" aria-live="polite" id="count"></span><button type="button" id="restock" aria-pressed="false"></button></div>
+        <div class="sample-files">
+          <div class="sample-links">
+            <b data-zh="补货前的两份样表">Lists before restocking</b>
+            <a href="./datakit-before.csv" download="datakit-before.csv"><svg width="15" height="15" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v9m-4-4 4 4 4-4M2 12v3h14v-3"/></svg><span data-zh="旧表 CSV">Old CSV</span></a>
+            <a href="./datakit-after.csv" download="datakit-after.csv"><svg width="15" height="15" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v9m-4-4 4 4 4-4M2 12v3h14v-3"/></svg><span data-zh="新表 CSV">New CSV</span></a>
+          </div>
+          <details>
+            <summary data-zh="怎样复现变化、保留原货号？">How to compare the files and keep SKU codes intact</summary>
+            <p data-zh="用 SKU Compare 直接打开两份样表，左旧右新。应看到两项调价和一项新增缺货。用电子表格查看时，将 SKU 列按文本导入，保留 0012 的前导零。">In SKU Compare, open the old file on the left and the new one on the right. Look for two price changes and one new stockout. In a spreadsheet, import the SKU column as text to keep the zeros in 0012.</p>
+            <p data-zh="在 SKU Studio 里请用静态图片。货号尽量以字母或数字开头。清单中的前置单引号可能是保护符，按货号合并前请对照原始文件名和导出路径。">Use still images in SKU Studio. Start codes with a letter or number where possible. An apostrophe at the start of a CSV field may protect it from spreadsheet formatting. Check filenames and output paths before joining lists by SKU.</p>
+          </details>
+        </div>
       </div>
       <div class="offer">
         <dl>
