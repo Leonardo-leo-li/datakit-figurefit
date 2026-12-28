@@ -136,6 +136,13 @@
     }
     @media(max-width:530px){.plot text{font-size:20px}}
     @media(max-width:380px){.plot text{font-size:22px}}
+      /* Only the existing catalog sample gains a direct single-item path. */
+    .catalog-choice{display:grid;gap:5px;margin-top:12px}
+    .catalog-choice p{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 4px}
+    .catalog-choice a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;min-height:44px;border-radius:10px;border:1px solid #aebad3;text-decoration:none;background:#fff;color:var(--deep);font-size:14px;font-weight:650;line-height:1.45}
+    .catalog-choice a span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+    .catalog-choice a:hover{background:var(--tint)}.catalog-choice a:focus-visible{outline:3px solid #2070d6;outline-offset:2px}
+    @media(min-width:801px){.catalog-choice .bundle-path{display:none}}
   </style>
 </head>
 <body>
@@ -231,7 +238,11 @@
         <div class="eyebrow">SKU Studio + SKU Compare</div>
         <h1 id="catalog-name" data-zh="电商工具套装">Catalog Kit</h1>
         <p class="lead" data-zh="按货号整理商品图，上架前找出调价和新增缺货。">Prepare photos by SKU, then spot price changes and new stockouts before updating your shop.</p>
-        <a class="quick" href="https://lifescience-datakit.pocketsflow.com/catalog-kit?utm_source=datakit_demo&amp;utm_medium=referral&amp;utm_campaign=kit_compact" target="_blank" rel="noopener noreferrer" data-zh="15 美元 · 查看购买详情 ↗">US$15 · View kit details ↗</a>
+        <div class="catalog-choice">
+          <p data-zh="手机可试样例。完整版需电脑版 Chrome 或 Edge。清单可粘贴或导入 CSV、TSV，不直接读 XLSX。">Try the sample on your phone. Full tools require desktop Chrome or Edge. Paste cells or use CSV/TSV. No direct XLSX import.</p>
+          <a class="single-path" href="https://lifescience-datakit.pocketsflow.com/6b2cbf08e1fbf987893e769b?utm_source=datakit_compare&amp;utm_medium=referral&amp;utm_campaign=sample_single" target="_blank" rel="noopener noreferrer"><span data-zh="只要比价和查缺货">SKU Compare only</span><span>US$9 ↗</span></a>
+          <a class="bundle-path" href="https://lifescience-datakit.pocketsflow.com/catalog-kit?utm_source=datakit_demo&amp;utm_medium=referral&amp;utm_campaign=kit_compact" target="_blank" rel="noopener noreferrer"><span data-zh="比价＋商品图处理套装">Compare + photo tools</span><span>US$15 ↗</span></a>
+        </div>
       </div>
       <div class="example">
         <div class="miniHead">
